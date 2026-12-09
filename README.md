@@ -1,10 +1,10 @@
-# CareBridge (hackathon demo)
+# MedBridge (hackathon demo)
 
 Healthcare coordination for Pune: appointments, blood/medicine/other assistance, and volunteer support.
 React + TypeScript + Vite + Tailwind + React Router + Lucide.
 
 > **Demo mode.** All providers, donors, slots and tasks are fictional sample data. Nothing is verified live.
-> CareBridge coordinates access and support. It does not diagnose or prescribe.
+> MedBridge coordinates access and support. It does not diagnose or prescribe.
 
 ## Run
 
@@ -18,7 +18,7 @@ npm run build    # type-check + production build
 
 1. Create a new GitHub repository and push this folder to the `main` branch:
    ```bash
-   git init && git add . && git commit -m "CareBridge demo"
+   git init && git add . && git commit -m "MedBridge demo"
    git branch -M main
    git remote add origin https://github.com/YOUR-USER/YOUR-REPO.git
    git push -u origin main
@@ -34,10 +34,10 @@ visitor's own browser (localStorage), so visitors do not see each other's change
 
 | Role | Email | Password | Sign-in page |
 |---|---|---|---|
-| Patient | patient@carebridge.demo | demo1234 | /login |
-| Doctor (approved) | doctor@carebridge.demo | demo1234 | /login |
-| Volunteer | volunteer@carebridge.demo | demo1234 | /login |
-| Admin | admin@carebridge.demo | admin1234 | /admin/login |
+| Patient | patient@medbridge.demo | demo1234 | /login |
+| Doctor (approved) | doctor@medbridge.demo | demo1234 | /login |
+| Volunteer | volunteer@medbridge.demo | demo1234 | /login |
+| Admin | admin@medbridge.demo | admin1234 | /admin/login |
 
 You can also register new patients, volunteers and doctors. A new doctor starts as **Pending review** and is
 hidden from the directory until an admin approves them. "Reset demo data" is in the profile menu.
