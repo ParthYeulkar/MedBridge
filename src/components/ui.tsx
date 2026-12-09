@@ -10,10 +10,10 @@ type BtnProps = ButtonHTMLAttributes<HTMLButtonElement> & {
 }
 
 export function Button({ variant = 'primary', loading, icon: Icon, size = 'md', children, className = '', disabled, ...rest }: BtnProps) {
-  const base = 'inline-flex items-center justify-center gap-2 rounded-lg font-semibold transition duration-150 active:scale-[0.98] disabled:opacity-50 disabled:cursor-not-allowed disabled:active:scale-100'
+  const base = 'inline-flex items-center justify-center gap-2 rounded-xl font-semibold transition duration-200 active:scale-[0.98] disabled:opacity-50 disabled:cursor-not-allowed disabled:active:scale-100'
   const sizes = size === 'sm' ? 'px-3 py-1.5 text-sm' : 'px-4 py-2.5 text-sm'
   const variants = {
-    primary: 'bg-med text-white hover:bg-med-dark shadow-sm',
+    primary: 'medbridge-primary text-white hover:bg-med-dark shadow-sm',
     secondary: 'bg-white text-navy border border-slate-300 hover:border-med hover:bg-ice',
     danger: 'bg-white text-red-700 border border-red-300 hover:bg-red-50',
     ghost: 'text-navy hover:bg-ice',
@@ -28,7 +28,7 @@ export function Button({ variant = 'primary', loading, icon: Icon, size = 'md', 
 
 export function Card({ children, className = '', hover }: { children: ReactNode; className?: string; hover?: boolean }) {
   return (
-    <div className={`rounded-2xl border border-slate-200 bg-white p-5 shadow-sm ${hover ? 'transition duration-150 hover:-translate-y-0.5 hover:border-med/50 hover:shadow-md' : ''} ${className}`}>
+    <div className={`medbridge-card p-5 ${hover ? 'medbridge-card-hover' : ''} ${className}`}>
       {children}
     </div>
   )
@@ -78,11 +78,11 @@ export function Field({ label, required, hint, error, children }: { label: strin
     </label>
   )
 }
-export const inputCls = 'w-full rounded-lg border border-slate-300 bg-white px-3 py-2.5 text-sm transition focus:border-med focus:outline-none focus:ring-2 focus:ring-med/30 disabled:bg-slate-100'
+export const inputCls = 'w-full medbridge-input w-full border px-3 py-2.5 text-sm transition focus:outline-none focus:ring-2 focus:ring-med/30 disabled:bg-slate-100'
 
 export function PageHeader({ title, subtitle, action }: { title: string; subtitle?: string; action?: ReactNode }) {
   return (
-    <div className="mb-6 flex flex-wrap items-end justify-between gap-3">
+    <div className="mb-7 flex flex-wrap items-end justify-between gap-3 border-b border-[#e2ebe4] pb-4">
       <div>
         <h1 className="text-2xl font-bold text-navy sm:text-3xl">{title}</h1>
         {subtitle && <p className="mt-1 max-w-2xl text-slate-600">{subtitle}</p>}
