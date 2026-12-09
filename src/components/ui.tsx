@@ -14,7 +14,7 @@ export function Button({ variant = 'primary', loading, icon: Icon, size = 'md', 
   const sizes = size === 'sm' ? 'px-3 py-1.5 text-sm' : 'px-4 py-2.5 text-sm'
   const variants = {
     primary: 'medbridge-primary text-white hover:bg-med-dark shadow-sm',
-    secondary: 'bg-white text-navy border border-slate-300 hover:border-med hover:bg-ice',
+    secondary: 'bg-white text-navy border border-[#e4dced] hover:border-med hover:bg-ice',
     danger: 'bg-white text-red-700 border border-red-300 hover:bg-red-50',
     ghost: 'text-navy hover:bg-ice',
   }[variant]
@@ -60,7 +60,7 @@ export const StatusChip = ({ status }: { status: string }) => <Chip tone={status
 
 export function DemoBanner() {
   return (
-    <div className="bg-amber-50 border-b border-amber-200 text-amber-900 text-xs sm:text-sm px-4 py-2 text-center" role="note">
+    <div className="bg-violet-50 border-b border-violet-200 text-violet-950 text-xs sm:text-sm px-4 py-2 text-center" role="note">
       <strong>Demo mode:</strong> all providers, donors, slots and tasks are fictional sample data, not verified live information.
     </div>
   )
@@ -82,7 +82,7 @@ export const inputCls = 'w-full medbridge-input w-full border px-3 py-2.5 text-s
 
 export function PageHeader({ title, subtitle, action }: { title: string; subtitle?: string; action?: ReactNode }) {
   return (
-    <div className="mb-7 flex flex-wrap items-end justify-between gap-3 border-b border-[#e2ebe4] pb-4">
+    <div className="mb-7 flex flex-wrap items-end justify-between gap-3 border-b border-[#e9e2f3] pb-4">
       <div>
         <h1 className="text-2xl font-bold text-navy sm:text-3xl">{title}</h1>
         {subtitle && <p className="mt-1 max-w-2xl text-slate-600">{subtitle}</p>}

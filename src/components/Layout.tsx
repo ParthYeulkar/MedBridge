@@ -137,7 +137,7 @@ export function Shell() {
         )}
       </header>
       <main className="mx-auto w-full max-w-6xl flex-1 px-4 py-9 fade-up sm:py-10" key={loc.pathname}><Outlet /></main>
-      <footer className="border-t border-[#e2ebe4] bg-white/70 px-4 py-7 text-center text-xs text-slate-500">
+      <footer className="border-t border-[#e9e2f3] bg-white/70 px-4 py-7 text-center text-xs text-slate-500">
         MedBridge hackathon demo · Pune, Maharashtra · Sample data only · Not a medical service. Does not diagnose or prescribe.
       </footer>
       <Toasts />
@@ -163,7 +163,7 @@ export function AdminShell() {
     <div className="flex min-h-screen flex-col">
       <DemoBanner />
       <div className="flex flex-1 flex-col md:flex-row">
-        <aside className="bg-navy p-3 md:w-60 md:p-4">
+        <aside className="medbridge-admin-sidebar p-3 md:w-60 md:p-4">
           <div className="mb-3 flex items-center gap-2 px-2 text-white md:mb-6">
             <ShieldCheck size={24} /><span className="font-bold">MedBridge Admin</span>
             <button onClick={() => { logout(); nav('/admin/login') }} aria-label="Sign out" className="ml-auto rounded-lg p-2 text-blue-100 hover:bg-white/10 md:hidden"><LogOut size={20} /></button>
