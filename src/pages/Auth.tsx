@@ -7,9 +7,9 @@ import { Button, Card, Field, inputCls } from '../components/ui'
 import { AREAS, SPECIALTIES } from '../lib/data'
 
 const demo = [
-  ['Patient', 'patient@carebridge.demo', 'demo1234'],
-  ['Doctor (approved)', 'doctor@carebridge.demo', 'demo1234'],
-  ['Volunteer', 'volunteer@carebridge.demo', 'demo1234'],
+  ['Patient', 'patient@medbridge.demo', 'demo1234'],
+  ['Doctor (approved)', 'doctor@medbridge.demo', 'demo1234'],
+  ['Volunteer', 'volunteer@medbridge.demo', 'demo1234'],
 ]
 
 function useLogin(portal: 'general' | 'admin') {
@@ -86,7 +86,7 @@ export function AdminLogin() {
           {f.error && <p role="alert" className="text-sm font-medium text-red-700">{f.error}</p>}
           <Button type="submit" className="w-full" loading={f.busy}>Sign in as admin</Button>
         </form>
-        <p className="mt-4 rounded-lg bg-ice p-3 text-xs text-slate-700">Demo admin: admin@carebridge.demo / admin1234. In production, admin access is enforced by server-side custom claims, not by hiding this URL.</p>
+        <p className="mt-4 rounded-lg bg-ice p-3 text-xs text-slate-700">Demo admin: admin@medbridge.demo / admin1234. In production, admin access is enforced by server-side custom claims, not by hiding this URL.</p>
       </Card>
     </div>
   )
@@ -119,7 +119,7 @@ export function Register() {
       const err = register({ name: v.name, email: v.email, password: v.password, role, area: v.area, specialty: v.specialty, regNo: v.regNo, experience: Number(v.experience) || 0 })
       setBusy(false)
       if (err) return setErrors({ email: err })
-      toast('success', role === 'doctor' ? 'Application submitted. An admin will review it.' : 'Account created. Welcome to CareBridge.')
+      toast('success', role === 'doctor' ? 'Application submitted. An admin will review it.' : 'Account created. Welcome to MedBridge.')
       nav(home(role))
     }, 500)
   }
@@ -128,7 +128,7 @@ export function Register() {
   return (
     <div className="mx-auto max-w-lg">
       <h1 className="mb-1 text-2xl font-bold text-navy">Create your account</h1>
-      <p className="mb-6 text-slate-600">Choose how you will use CareBridge.</p>
+      <p className="mb-6 text-slate-600">Choose how you will use MedBridge.</p>
       <div role="radiogroup" aria-label="Account type" className="mb-4 grid grid-cols-3 gap-2">
         {roles.map(([r, label]) => (
           <button key={r} type="button" role="radio" aria-checked={role === r} onClick={() => setRole(r)}
