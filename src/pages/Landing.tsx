@@ -15,7 +15,7 @@ export default function Landing() {
         <p className="mb-3 inline-flex items-center gap-2 rounded-full bg-white/15 px-3 py-1 text-sm font-semibold"><HeartPulse size={16} />Pune demo · WebVerse'26 Track 03</p>
         <h1 className="max-w-3xl text-3xl font-bold leading-tight sm:text-5xl">Healthcare access and community support, connected in one place.</h1>
         <p className="mt-4 max-w-2xl text-lg text-blue-100">
-          CareBridge helps people book appointments, arrange blood and medical assistance, and get practical help from volunteers.
+          MedBridge helps people book appointments, arrange blood and medical assistance, and get practical help from volunteers.
         </p>
         <div className="mt-8 flex flex-wrap gap-3">
           <Link to="/explore" className="inline-flex items-center gap-2 rounded-lg bg-white px-5 py-3 font-semibold text-navy transition hover:bg-ice"><CalendarDays size={20} />Explore healthcare</Link>
