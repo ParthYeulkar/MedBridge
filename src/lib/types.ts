@@ -23,12 +23,13 @@ export interface Provider {
   experience?: number
   verified: boolean
   suspended?: boolean
+  unavailable?: boolean // doctor has paused new appointments
   emergency?: boolean
   about: string
   slots: string[]
 }
 
-export type ApptStatus = 'Requested' | 'Confirmed' | 'Rescheduled' | 'Cancelled' | 'Completed' | 'No-show'
+export type ApptStatus = 'Requested' | 'Confirmed' | 'Rescheduled' | 'Disrupted' | 'Cancelled' | 'Completed' | 'No-show'
 export interface Appointment {
   id: string
   patientId: string

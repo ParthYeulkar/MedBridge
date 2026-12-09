@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { Link } from 'react-router-dom'
-import { BadgeCheck, CalendarDays, Hourglass, MapPinned, Video } from 'lucide-react'
+import { AlertTriangle, BadgeCheck, CalendarDays, Hourglass, MapPinned, Video } from 'lucide-react'
 import { useStore } from '../lib/store'
 import type { Appointment } from '../lib/types'
 import { Button, Card, Empty, Field, inputCls, Modal, PageHeader, StatusChip, Timeline } from '../components/ui'
@@ -13,7 +13,7 @@ function useVerification() {
 }
 
 export function DoctorDashboard() {
-  const { me, appointments, providers, setAppointmentStatus, toast } = useStore()
+  const { me, appointments, providers, setAppointmentStatus, setProviderUnavailable, toast } = useStore()
   const { status, approved } = useVerification()
   const [resched, setResched] = useState<Appointment | null>(null)
   const [date, setDate] = useState('')
@@ -31,10 +31,12 @@ export function DoctorDashboard() {
     )
   }
   const mine = appointments.filter((a) => a.providerId === me?.providerId)
+  const disruptedCount = mine.filter((a) => a.status === 'Disrupted').length
   const act = (a: Appointment, s: Appointment['status']) => { setAppointmentStatus(a.id, s); toast('success', `Appointment marked ${s}.`) }
   return (
     <div>
-      <PageHeader title="Appointment requests" subtitle="Updates here are shown to the patient immediately." action={<span className="inline-flex items-center gap-1 rounded-full bg-emerald-50 px-3 py-1 text-sm font-semibold text-emerald-800"><BadgeCheck size={18} />Verified</span>} />
+      <PageHeader title="Appointment requests" subtitle="Updates here are shown to the patient immediately." action={<div className="flex flex-wrap items-center gap-2"><span className="inline-flex items-center gap-1 rounded-full bg-emerald-50 px-3 py-1 text-sm font-semibold text-emerald-800"><BadgeCheck size={18} />Verified</span>{provider && <Button size="sm" variant={provider.unavailable ? 'secondary' : 'danger'} onClick={() => { const n = setProviderUnavailable(provider.id, !provider.unavailable); toast(provider.unavailable ? 'success' : 'info', provider.unavailable ? 'You are available for new appointments.' : `You are unavailable. ${n} active appointment(s) were marked disrupted and patients were notified.`) }}>{provider.unavailable ? 'Mark available' : 'Mark unavailable'}</Button>}</div>} />
+      {provider?.unavailable && <div role="status" className="mb-5 flex items-start gap-2 rounded-xl border border-amber-300 bg-amber-50 p-4 text-sm text-amber-950"><AlertTriangle size={20} className="mt-0.5 shrink-0" /><p><strong>New bookings are paused.</strong> {disruptedCount} affected appointment(s) need patient rescheduling. Turning availability back on will not restore released bookings.</p></div>}
       {mine.length === 0 ? <Empty icon={CalendarDays} title="No appointment requests yet" text="Patients' requests will appear here." /> : (
         <div className="space-y-4">
           {mine.map((a) => {
@@ -49,6 +51,7 @@ export function DoctorDashboard() {
                       <span className="inline-flex items-center gap-1">{a.mode === 'online' ? <Video size={16} /> : <MapPinned size={16} />}{a.mode === 'online' ? 'Online' : 'In person'}</span>
                     </p>
                     <p className="mt-1 text-sm text-slate-500">Reason: {a.reason}</p>
+                    {a.status === 'Disrupted' && <p className="mt-2 text-sm font-semibold text-amber-800">Patient notified to choose another available doctor or time.</p>}
                   </div>
                   <StatusChip status={a.status} />
                 </div>

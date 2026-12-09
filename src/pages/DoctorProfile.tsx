@@ -26,7 +26,7 @@ export default function DoctorProfile() {
   if (!p || p.suspended) return <Empty icon={Siren} title="Provider not found" action={<Link to="/explore"><Button variant="secondary">Back to directory</Button></Link>} />
 
   const taken = (s: string) => appointments.some((a) => a.providerId === p.id && a.date === date && a.slot === s && ['Requested', 'Confirmed', 'Rescheduled'].includes(a.status))
-  const bookable = p.kind === 'doctor' && p.slots.length > 0
+  const bookable = p.kind === 'doctor' && p.slots.length > 0 && !p.unavailable
   const canBook = me?.role === 'patient'
   const effectiveMode = mode || (p.modes.length === 1 ? p.modes[0] : '')
 
@@ -73,7 +73,7 @@ export default function DoctorProfile() {
           <Card>
             <h2 className="flex items-center gap-2 text-lg font-bold text-navy"><CalendarDays size={22} className="text-med" />Request an appointment</h2>
             {!bookable ? (
-              <p className="mt-3 text-sm text-slate-600">Online booking is available for doctor profiles only. Use the contact route above for this {p.kind === 'bloodbank' ? 'blood bank' : p.kind}.</p>
+              <p className={`mt-3 rounded-lg p-3 text-sm ${p.kind === 'doctor' && p.unavailable ? 'bg-amber-50 text-amber-900' : 'text-slate-600'}`}>{p.kind === 'doctor' && p.unavailable ? 'This doctor is temporarily unavailable. Please choose another doctor from the directory.' : `Online booking is available for doctor profiles only. Use the contact route above for this ${p.kind === 'bloodbank' ? 'blood bank' : p.kind}.`}</p>
             ) : (
               <div className="mt-4 space-y-5">
                 <p className="rounded-lg bg-amber-50 p-3 text-xs text-amber-900">Slots below are sample data, not live availability. The doctor must confirm your request.</p>
@@ -103,7 +103,7 @@ export default function DoctorProfile() {
                     {p.slots.map((s) => {
                       const t = taken(s)
                       return (
-                        <button key={s} type="button" disabled={t} aria-pressed={slot === s} onClick={() => setSlot(s)}
+                        <button key={s} type="button" disabled={t || p.unavailable} aria-pressed={slot === s} onClick={() => setSlot(s)}
                           className={`rounded-lg border px-2 py-2 text-sm font-semibold transition ${t ? 'cursor-not-allowed border-slate-200 bg-slate-100 text-slate-400 line-through' : slot === s ? 'border-med bg-med text-white' : 'border-slate-300 hover:border-med'}`}>
                           {s}{t && <span className="sr-only"> (booked)</span>}
                         </button>

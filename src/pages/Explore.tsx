@@ -36,6 +36,7 @@ export default function Explore() {
     if (area && p.area !== area) return false
     if (mode && !p.modes.includes(mode as 'online' | 'offline')) return false
     if (onlyAvail && p.kind === 'doctor') {
+      if (p.unavailable) return false
       const booked = appointments.filter((a) => a.providerId === p.id && ['Requested', 'Confirmed', 'Rescheduled'].includes(a.status)).length
       if (booked >= p.slots.length * 5) return false
     }
@@ -91,6 +92,7 @@ export default function Explore() {
                 <p className="mt-1 flex items-center gap-1 text-sm text-slate-600"><MapPin size={16} aria-hidden />{p.area}, Pune</p>
                 <div className="mt-3 flex flex-wrap gap-1.5">
                   <Chip tone="green" icon={BadgeCheck}>Verified (demo)</Chip>
+                  {p.kind === 'doctor' && p.unavailable && <Chip tone="red">Temporarily unavailable</Chip>}
                   <Chip tone="grey">{p.kind === 'bloodbank' ? 'Blood bank' : p.kind}</Chip>
                   {p.modes.includes('online') && <Chip tone="blue" icon={Video}>Online</Chip>}
                   {p.emergency && <Chip tone="red" icon={Siren}>Emergency desk</Chip>}

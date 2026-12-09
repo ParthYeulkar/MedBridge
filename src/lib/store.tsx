@@ -56,6 +56,8 @@ interface Store extends DB {
   resetDemo: () => void
   bookAppointment: (v: Pick<Appointment, 'providerId' | 'mode' | 'date' | 'slot' | 'reason'>) => string | null
   setAppointmentStatus: (id: string, status: ApptStatus, patch?: { date?: string; slot?: string }) => void
+  setProviderUnavailable: (id: string, unavailable: boolean) => number
+  rebookAppointment: (id: string, v: Pick<Appointment, 'providerId' | 'mode' | 'date' | 'slot'>) => string | null
   createAssist: (v: Omit<AssistRequest, 'id' | 'patientId' | 'patientName' | 'status' | 'createdAt' | 'matches'>) => AssistRequest
   setAssistStatus: (id: string, status: AssistStatus) => void
   createTask: (v: Pick<Task, 'category' | 'area' | 'details'>) => void
@@ -137,7 +139,7 @@ export function StoreProvider({ children }: { children: ReactNode }) {
     bookAppointment: (v) => {
       if (!me) return 'Please sign in first.'
       const p = db.providers.find((x) => x.id === v.providerId)
-      if (!p || !p.verified || p.suspended) return 'This provider is not available for booking.'
+      if (!p || !p.verified || p.suspended || p.unavailable) return 'This provider is not available for booking.'
       const taken = db.appointments.some((a) => a.providerId === v.providerId && a.date === v.date && a.slot === v.slot && ['Requested', 'Confirmed', 'Rescheduled'].includes(a.status))
       if (taken) return 'That slot was just taken. Please choose another.'
       const appt: Appointment = {
@@ -161,6 +163,41 @@ export function StoreProvider({ children }: { children: ReactNode }) {
         n = notify(n, a.patientId, `Your appointment with ${a.providerName} is now: ${status}.`)
         return n
       })
+    },
+
+    setProviderUnavailable: (id, unavailable) => {
+      if (me?.role !== 'doctor' || me.providerId !== id) return 0
+      const affected = !unavailable ? 0 : db.appointments.filter((a) => a.providerId === id && ['Requested', 'Confirmed', 'Rescheduled'].includes(a.status)).length
+      setDb((d) => {
+        let n: DB = { ...d, providers: d.providers.map((p) => p.id === id ? { ...p, unavailable } : p) }
+        if (unavailable) {
+          const impacted = n.appointments.filter((a) => a.providerId === id && ['Requested', 'Confirmed', 'Rescheduled'].includes(a.status))
+          n = { ...n, appointments: n.appointments.map((a) => a.providerId === id && ['Requested', 'Confirmed', 'Rescheduled'].includes(a.status) ? { ...a, status: 'Disrupted' } : a) }
+          for (const a of impacted) n = notify(n, a.patientId, `${me.name} is unavailable. Your appointment was released; choose another provider or time in My appointments.`)
+        }
+        n = log(n, me.name, unavailable ? `Doctor unavailable; ${affected} appointment(s) disrupted` : 'Doctor available again', id)
+        return n
+      })
+      return affected
+    },
+
+    rebookAppointment: (id, v) => {
+      if (!me || me.role !== 'patient') return 'Please sign in as the patient who made this booking.'
+      const existing = db.appointments.find((a) => a.id === id && a.patientId === me.id && a.status === 'Disrupted')
+      if (!existing) return 'This disrupted appointment is no longer available to reschedule.'
+      const p = db.providers.find((x) => x.id === v.providerId)
+      if (!p || p.kind !== 'doctor' || !p.verified || p.suspended || p.unavailable) return 'Choose an available verified doctor.'
+      if (!p.slots.includes(v.slot) || !p.modes.includes(v.mode)) return 'Choose a valid time and consultation type.'
+      const taken = db.appointments.some((a) => a.id !== id && a.providerId === p.id && a.date === v.date && a.slot === v.slot && ['Requested', 'Confirmed', 'Rescheduled'].includes(a.status))
+      if (taken) return 'That slot was just taken. Please choose another.'
+      setDb((d) => {
+        let n: DB = { ...d, appointments: d.appointments.map((a) => a.id === id ? { ...a, providerId: p.id, providerName: p.name, mode: v.mode, date: v.date, slot: v.slot, status: 'Requested' } : a) }
+        const doc = d.users.find((u) => u.providerId === p.id)
+        if (doc) n = notify(n, doc.id, `Rescheduled appointment request from ${me.name} for ${v.date} ${v.slot}.`)
+        n = notify(n, me.id, `Your appointment was moved to ${p.name} on ${v.date} at ${v.slot}. The previous booking was released.`)
+        return n
+      })
+      return null
     },
 
     createAssist: (v) => {

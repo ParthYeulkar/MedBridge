@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom'
-import { CalendarDays, ClipboardList, Droplet, HandHeart, HeartPulse, Pill, Search } from 'lucide-react'
+import { AlertTriangle, CalendarDays, ClipboardList, Droplet, HandHeart, HeartPulse, Pill, Search } from 'lucide-react'
 import { useStore } from '../lib/store'
 import { Card, EmergencyNote, PageHeader, StatusChip } from '../components/ui'
 
@@ -10,6 +10,7 @@ export default function PatientDashboard() {
   const t = tasks.filter((x) => x.patientId === me?.id)
   const stats = [
     { icon: CalendarDays, label: 'Upcoming appointments', n: a.filter((x) => ['Requested', 'Confirmed', 'Rescheduled'].includes(x.status)).length },
+    { icon: AlertTriangle, label: 'Needs rescheduling', n: a.filter((x) => x.status === 'Disrupted').length },
     { icon: ClipboardList, label: 'Active medical requests', n: r.filter((x) => !['Completed', 'Cancelled'].includes(x.status)).length },
     { icon: HandHeart, label: 'Active support tasks', n: t.filter((x) => ['Available', 'Assigned', 'In progress'].includes(x.status)).length },
   ]
@@ -22,7 +23,7 @@ export default function PatientDashboard() {
   return (
     <div className="space-y-8">
       <PageHeader title={`Hello, ${me?.name.split(' ')[0]}`} subtitle="Your appointments, requests and support tasks at a glance." />
-      <div className="grid gap-4 sm:grid-cols-3">
+      <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
         {stats.map((s) => (
           <Card key={s.label}>
             <s.icon size={24} className="text-med" aria-hidden />
