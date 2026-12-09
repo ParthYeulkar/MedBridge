@@ -105,14 +105,14 @@ export function Shell() {
   useEffect(() => setMenu(false), [loc.pathname])
   const items = navFor(me?.role)
   const link = ({ isActive }: { isActive: boolean }) =>
-    `flex items-center gap-2 rounded-lg px-3 py-2 text-sm font-semibold transition ${isActive ? 'bg-ice text-navy' : 'text-slate-600 hover:bg-slate-100 hover:text-navy'}`
+    `medbridge-nav-link flex items-center gap-2 px-3 py-2 text-sm font-semibold transition duration-200 ${isActive ? 'bg-ice text-navy' : 'text-slate-600'}`
   return (
     <div className="flex min-h-screen flex-col">
       <DemoBanner />
-      <header className="sticky top-0 z-30 border-b border-slate-200 bg-white/95 backdrop-blur">
+      <header className="medbridge-header sticky top-0 z-30 border-b backdrop-blur-xl">
         <div className="mx-auto flex max-w-6xl items-center gap-3 px-4 py-2.5">
           <Link to="/" className="flex items-center gap-2 text-navy">
-            <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-navy text-white"><HeartPulse size={22} /></span>
+            <span className="flex h-9 w-9 items-center justify-center medbridge-logo-mark rounded-xl text-white"><HeartPulse size={22} /></span>
             <span className="text-lg font-bold">MedBridge</span>
           </Link>
           <nav className="ml-4 hidden items-center gap-1 md:flex" aria-label="Main">
@@ -122,7 +122,7 @@ export function Shell() {
             {me ? (<><NotificationMenu /><ProfileMenu /></>) : (
               <>
                 <Link to="/login" className="rounded-lg px-3 py-2 text-sm font-semibold text-navy hover:bg-ice">Sign in</Link>
-                <Link to="/register" className="hidden rounded-lg bg-med px-3 py-2 text-sm font-semibold text-white hover:bg-med-dark sm:block">Create account</Link>
+                <Link to="/register" className="hidden medbridge-primary rounded-full px-4 py-2 text-sm font-semibold text-white transition hover:-translate-y-0.5 sm:block">Create account</Link>
               </>
             )}
             <button className="rounded-lg p-2 text-navy hover:bg-ice md:hidden" onClick={() => setMenu(!menu)} aria-label={menu ? 'Close menu' : 'Open menu'} aria-expanded={menu}>
@@ -136,8 +136,8 @@ export function Shell() {
           </nav>
         )}
       </header>
-      <main className="mx-auto w-full max-w-6xl flex-1 px-4 py-8 fade-up" key={loc.pathname}><Outlet /></main>
-      <footer className="border-t border-slate-200 bg-white px-4 py-6 text-center text-xs text-slate-500">
+      <main className="mx-auto w-full max-w-6xl flex-1 px-4 py-9 fade-up sm:py-10" key={loc.pathname}><Outlet /></main>
+      <footer className="border-t border-[#e2ebe4] bg-white/70 px-4 py-7 text-center text-xs text-slate-500">
         MedBridge hackathon demo · Pune, Maharashtra · Sample data only · Not a medical service. Does not diagnose or prescribe.
       </footer>
       <Toasts />
