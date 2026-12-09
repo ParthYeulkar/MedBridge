@@ -175,7 +175,7 @@ export function EmergencyNote() {
       <TriangleAlert size={20} className="mt-0.5 shrink-0" aria-hidden />
       <p>
         <strong>In an emergency, contact your local emergency services or go to the nearest hospital immediately.</strong>{' '}
-        CareBridge coordinates access and practical support. It does not diagnose, prescribe, or guarantee outcomes.
+        MedBridge coordinates access and practical support. It does not diagnose, prescribe, or guarantee outcomes.
       </p>
     </div>
   )
