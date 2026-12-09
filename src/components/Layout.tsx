@@ -113,7 +113,7 @@ export function Shell() {
         <div className="mx-auto flex max-w-6xl items-center gap-3 px-4 py-2.5">
           <Link to="/" className="flex items-center gap-2 text-navy">
             <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-navy text-white"><HeartPulse size={22} /></span>
-            <span className="text-lg font-bold">CareBridge</span>
+            <span className="text-lg font-bold">MedBridge</span>
           </Link>
           <nav className="ml-4 hidden items-center gap-1 md:flex" aria-label="Main">
             {items.map((i) => <NavLink key={i.to} to={i.to} className={link}><i.icon size={18} />{i.label}</NavLink>)}
@@ -138,7 +138,7 @@ export function Shell() {
       </header>
       <main className="mx-auto w-full max-w-6xl flex-1 px-4 py-8 fade-up" key={loc.pathname}><Outlet /></main>
       <footer className="border-t border-slate-200 bg-white px-4 py-6 text-center text-xs text-slate-500">
-        CareBridge hackathon demo · Pune, Maharashtra · Sample data only · Not a medical service. Does not diagnose or prescribe.
+        MedBridge hackathon demo · Pune, Maharashtra · Sample data only · Not a medical service. Does not diagnose or prescribe.
       </footer>
       <Toasts />
     </div>
@@ -165,7 +165,7 @@ export function AdminShell() {
       <div className="flex flex-1 flex-col md:flex-row">
         <aside className="bg-navy p-3 md:w-60 md:p-4">
           <div className="mb-3 flex items-center gap-2 px-2 text-white md:mb-6">
-            <ShieldCheck size={24} /><span className="font-bold">CareBridge Admin</span>
+            <ShieldCheck size={24} /><span className="font-bold">MedBridge Admin</span>
             <button onClick={() => { logout(); nav('/admin/login') }} aria-label="Sign out" className="ml-auto rounded-lg p-2 text-blue-100 hover:bg-white/10 md:hidden"><LogOut size={20} /></button>
           </div>
           <nav className="flex gap-1 overflow-x-auto md:flex-col" aria-label="Admin">
